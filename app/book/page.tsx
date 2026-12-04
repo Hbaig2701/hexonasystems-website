@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { BookingCalendar } from "@/components/analytics/BookingCalendar";
+import { SnapmeForm } from "@/components/analytics/SnapmeForm";
 import { PageHero } from "@/components/hx/PageHero";
 import { delay } from "@/components/hx/Blocks";
-import { ConsultForm } from "./ConsultForm";
 import { ReviewsCompact } from "@/components/hx/Reviews";
 import { JsonLd, breadcrumbLd } from "@/lib/jsonld";
 import { FIRM } from "@/content/firm";
@@ -11,23 +9,21 @@ import { FIRM } from "@/content/firm";
 export const metadata: Metadata = {
   title: "Book a free consult",
   description:
-    "Book a free one-hour consult with Hexona. We look at your numbers and tell you which AI employee would increase your business value first.",
+    "Book a free consult with Hexona. Tell us about your business and we will show you which AI employee would increase its value first.",
   alternates: { canonical: "/book" },
 };
 
-/** GoHighLevel booking calendar. form_embed.js resizes the iframe to fit. */
-const BOOKING_URL =
-  "https://apply.aigrowthcompany.co/widget/booking/FqLRFlMoNaycdXJdzkfQ";
-const BOOKING_EMBED_JS = "https://apply.aigrowthcompany.co/js/form_embed.js";
+/** SnapMe consult form (replaced the GHL calendar, Dec 2026). */
+const SNAPME_FORM = "untitled-2s5j53u";
 
 const NEXT = [
   {
-    term: "Pick a time that suits you",
+    term: "Send the form",
     detail:
-      "Choose a slot in the calendar and you get a confirmation straight away. If we are not the right fit, we say so.",
+      "It takes about a minute. We reply within one business day, a real person, not a sequence. If we are not the right fit, we say so.",
   },
   {
-    term: "A free one-hour consult",
+    term: "A free consult call",
     detail:
       "We look at how calls, leads and admin run today and where the money is going missing.",
   },
@@ -55,50 +51,37 @@ export default function BookPage() {
             <span className="hx-mark">value back.</span>
           </>
         }
-        answer="A free one-hour consult. Pick a time in the calendar below and we will look at how your calls, leads and admin run today."
+        answer="Tell us a little about your business in the form below. We reply within one business day to set up a free consult and look at how your calls, leads and admin run today."
       />
 
-      <section aria-label="Book a time" className="hx-wrap pb-28">
-        {/* Full width on purpose: the GoHighLevel calendar overflows sideways when
-            it is narrower than about 770px, and switches to its two-column
-            layout (which fits) when it is wider. */}
-        <div className="grid gap-14">
+      <section aria-label="Request a consult" className="hx-wrap pb-28">
+        <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
           <div className="min-w-0">
             <div
-              id="calendar"
-              className="overflow-hidden rounded-3xl p-2 sm:p-4"
+              id="consult-form"
+              className="overflow-hidden rounded-3xl p-3 sm:p-6"
               style={{
                 background: "#FFFFFF",
                 border: "1px solid var(--hx-line)",
                 boxShadow: "var(--hx-shadow-2)",
               }}
             >
-              <BookingCalendar url={BOOKING_URL} id="PGvVW4ynhAHZ0mRDcsvc_1794018729988" />
+              <SnapmeForm slug={SNAPME_FORM} />
               <noscript>
                 <p className="m-0 p-4">
-                  <a className="hx-link" href={BOOKING_URL}>
-                    Open the booking calendar
-                  </a>
+                  Email{" "}
+                  <a className="hx-link" href={`mailto:${FIRM.email}`}>
+                    {FIRM.email}
+                  </a>{" "}
+                  and we will reply within one business day.
                 </p>
               </noscript>
             </div>
-            <Script src={BOOKING_EMBED_JS} strategy="afterInteractive" />
-            <details
-              className="mt-6 rounded-3xl p-6 sm:p-8"
-              style={{ background: "var(--hx-mist)" }}
-            >
-              <summary className="cursor-pointer text-[17px] font-semibold">
-                No time that works? Send us a message instead
-              </summary>
-              <div className="mt-6">
-                <ConsultForm />
-              </div>
-            </details>
           </div>
           <aside
             data-enter="up"
             style={delay(120)}
-            className="grid gap-10 lg:grid-cols-2 lg:items-start"
+            className="grid gap-10"
           >
             <div>
               <h2 className="hx-h3 m-0">What happens next</h2>
