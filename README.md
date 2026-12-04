@@ -58,9 +58,18 @@ runs the other properties (hamzabaig.com, profiles, press) so they match.
 - **Leads:** the `/book` form posts to `LEAD_WEBHOOK_URL` (a GoHighLevel inbound
   webhook) with `source: hexonasystems.com/book`. Unset, submissions are only
   written to the Vercel logs (search for `[lead]`). See `.env.example`.
-- **Analytics:** Vercel Web Analytics (cookie-free) and Google Tag Manager
-  `GTM-KZ9XN392`, which carries GA4, and Microsoft Clarity `za1mxg117d` (heatmaps, recordings). All are in `app/layout.tsx`; the privacy
-  policy in `content/legal.ts` must be updated before adding any other tag.
+- **Analytics:** Vercel Web Analytics (cookie-free, counts everything) plus GA4
+  `G-VZTWJR7LNL` (property "Hexona Systems 2026", 562966844) and Microsoft Clarity
+  `za1mxg117d`, loaded by `components/analytics/Analytics.tsx` for real people
+  only: live domain, no bots or headless browsers, not `/admincontrol`, and only
+  after a trusted pointer, key, wheel or touch. `?notrack` on any URL stops
+  counting that browser (open it once on each of your devices); `?track` undoes it.
+  Conversion events (`lib/track.ts`): `hx_booking_complete` (the /book calendar
+  reports a booking) and `hx_consult_click` (any link to /book, with `src` and
+  `page`). The calendar gets `utm_content=<button>-<page>` so GoHighLevel records
+  where each booking came from. Test: `npm run build && npx next start -p 3141`,
+  then `npm run test:tracking`. Per-page report: `npm run report:pages -- 28`
+  (needs `GA_SERVICE_ACCOUNT_JSON`). Update the privacy policy before adding tags.
 - **Indexing:** `app/sitemap.ts`, `app/robots.ts`, `/llms.txt`, `/llms-full.txt`
   and `/blog/feed.xml`. `.github/workflows/indexnow.yml` notifies Bing (and so
   ChatGPT search) after content changes; `npm run indexnow -- --all` resubmits

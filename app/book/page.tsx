@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { BookingCalendar } from "@/components/analytics/BookingCalendar";
 import { PageHero } from "@/components/hx/PageHero";
 import { delay } from "@/components/hx/Blocks";
 import { ConsultForm } from "./ConsultForm";
@@ -72,15 +73,7 @@ export default function BookPage() {
                 boxShadow: "var(--hx-shadow-2)",
               }}
             >
-              <iframe
-                src={BOOKING_URL}
-                title="Book a free consult with Hexona"
-                id="PGvVW4ynhAHZ0mRDcsvc_1794018729988"
-                allow="payment"
-                scrolling="no"
-                className="block w-full"
-                style={{ border: "none", overflow: "hidden", minHeight: 720 }}
-              />
+              <BookingCalendar url={BOOKING_URL} id="PGvVW4ynhAHZ0mRDcsvc_1794018729988" />
               <noscript>
                 <p className="m-0 p-4">
                   <a className="hx-link" href={BOOKING_URL}>
