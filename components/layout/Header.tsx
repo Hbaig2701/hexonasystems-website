@@ -21,6 +21,14 @@ const NAV = [
 
 const CTA = { label: 'Book a free consult', href: '/book' };
 
+/**
+ * Existing customers come to the homepage to reach the software (direct visits,
+ * "hexona login" searches) and had to dig for the footer link. A visible login
+ * sends them on in one click, so homepage numbers reflect prospects. CRO change,
+ * Dec 2026: see docs/cro/LOG.md.
+ */
+const LOGIN = { label: 'Log in', href: 'https://app.hexonasystems.com/' };
+
 export const HEADER_H = 76;
 
 export function Header() {
@@ -77,7 +85,10 @@ export function Header() {
             })}
           </nav>
 
-          <div className="hidden xl:block">
+          <div className="hidden items-center gap-5 xl:flex">
+            <a href={LOGIN.href} data-cta="login" className="hx-nav-login text-[15px] no-underline" style={{ color: 'var(--hx-ink-2)' }}>
+              {LOGIN.label}
+            </a>
             <Link href={CTA.href} className="hx-btn hx-btn-primary !min-h-[44px] !px-5 !py-3 text-[15px]">
               {CTA.label}
             </Link>
@@ -117,9 +128,14 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <Link href={CTA.href} className="hx-btn hx-btn-primary w-full">
-            {CTA.label}
-          </Link>
+          <div className="flex flex-col gap-3">
+            <Link href={CTA.href} className="hx-btn hx-btn-primary w-full">
+              {CTA.label}
+            </Link>
+            <a href={LOGIN.href} className="hx-btn hx-btn-ghost w-full">
+              Client {LOGIN.label.toLowerCase()}
+            </a>
+          </div>
         </div>
       </div>
     </>
